@@ -2,7 +2,11 @@
 <html lang="en" data-bs-theme="dark">
   <!-- HEAD STARTS HERE-->
   <head>
+<<<<<<< Updated upstream
     <title>My First Website</title>
+=======
+    <title>Motorcycle Starter Guide</title>
+>>>>>>> Stashed changes
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -17,10 +21,21 @@
 
     <!-- jQuery used to load the navbar -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<<<<<<< Updated upstream
   </head>
   <!--HEAD ENDS HERE-->
 
     <body class="bg-black text-white"></body>
+=======
+
+
+  </head>
+
+
+  <!--HEAD ENDS HERE-->
+
+    <body class="bg-black text-white">
+>>>>>>> Stashed changes
     <!-- Navbar gets added here -->
     <div
       id="nav-placeholder"
@@ -38,18 +53,27 @@
     <section
       class="min-vh-100 bg-black text-white d-flex align-items-end"
       style="
+<<<<<<< Updated upstream
         background-image: url(images/homepagebgphoto.jpeg);
+=======
+        background-image: url(home_page_images/bmws1000rr.jpeg);
+>>>>>>> Stashed changes
         background-size: cover;
         background-position: right center;
       "
     >
       <div class="container pb-5">
+<<<<<<< Updated upstream
         <h1 class="display-1 fw-bold">Isaac Castillo</h1>
         <p class="lead">Future Cybersecurity Specialist</p>
+=======
+        <h1 class="display-1 fw-bold">Welcome to the world of motorcycles</h1>
+>>>>>>> Stashed changes
       </div>
     </section>
     <!--BACKGROUND IMAGE ENDS HERE-->
 
+<<<<<<< Updated upstream
     <!--CARDS START HERE-->
     <section class="min-vh-100 d-flex align-items-center py-5">
       <div class="container">
@@ -149,4 +173,155 @@
     </section>
     <!--CARDS ENDS HERE-->
   </body>
+=======
+    <br />
+   
+  <!-- Introduction statement starts here-->
+    <div>
+      <p class="h3">Introduction</p>
+      <p class="h6">Welcome to the world of motorcycles. This website is for people who are taking their first steps into the world of motorcycles. Whether you've taken the MSF course and are ready to purchase
+      your first motorcycle, or you're a future motorcyclest not sure where to start, this website is for you.</p>
+    </div>
+<!-- Introduction statement ends here-->
+<br />
+
+<!--THE SURVEY BUTTON STARTS HERE-->
+<div class="row justify-content-center">
+  <div class="col-md-2 text-center">
+    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#surveyModal">Not sure where to start? Click here</button>
+  </div>
+</div>
+<!-- THE SURVEY BUTTON ENDS HERE-->
+
+<!-- The pop-up box will live here-->
+ <div class="modal fade" id="surveyModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="surveyTitle">Question 1 of 3</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-center"></div>
+
+
+      <div class="step">
+        <p class="fw-bold">What style of motorcycle do you like?</p>
+        <button class="btn btn-outline-primary w-100 mb-2" data-pick="a">Sportsbike</button>
+        <button class="btn btn-outline-primary w-100 mb-2" data-pick="b">Nakedbike</button>
+        <button class="btn btn-outline-primary w-100 mb-2" data-pick="c">Unsure</button>
+      </div>
+
+      <div class="step d-none">
+        <p class="fw-bold">What engine size do you prefer?</p>
+        <button class="btn btn-outline-primary w-100 mb-2" data-pick="a">1000cc</button>
+        <button class="btn btn-outline-primary w-100 mb-2" data-pick="b">600cc</button>
+        <button class="btn btn-outline-primary w-100" data-pick="c">unsure</button>
+      </div>
+
+      <div class="step d-none">
+        <p class="fw-bold">What is your price point you are looking at?</p>
+        <button class="btn btn-outline-primary w-100 mb-2" data-pick="a">More than $15,000</button>
+        <button class="btn btn-outline-primary w-100 mb-2" data-pick="b">More than $5,000 but less then $15,000</button>
+        <button class="btn btn-outline-primary w-100" data-pick="c">Less then $5,000</button>
+      </div>
+
+
+        <div class="step d-none"></div>
+          <p id="resultText"></p>
+          <a id="resultLink" class="btn btn-success" href="#"></a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<!-- The pop-up box ends here-->
+
+
+  
+  <script>
+    // This will edit the three results: the statement, the page it links to, and the button text const results 
+    const results = {
+  a: { text: "Sounds like you're looking for a higher-level sports bike.", link:"sportsbike.html", label: "Go to sportsbike" },
+  b: { text: "Sounds like you're looking for a mid-level sports or naked bike.", link:"600cc.html", label: "Go to 600cc motorcycle" },
+  c: { text: "I would recommend getting a lower-level naked bike.", link:"nakedbikes.html", label: "Go to nakedbikes" },
+};
+
+const steps = document.querySelectorAll("#surveyModal .step");
+const title = document.getElementById("surveyTitle");
+let answers = [];
+
+function showStep(i) {
+  steps.forEach((step, n) => step.classList.toggle("d-none", n !== i));
+  title.textContent = i < 3 ? "Question " + (i + 1) + " of 3" : "Your result";
+}
+
+//This will record each click, then move to the next box or the result
+document.querySelectorAll("#surveyModal [data-pick]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    answers.push(btn.dataset.pick);
+    if (answers.length < 3) {
+      showStep(answers.length);
+    } else {
+      showResult();
+    }
+  });
+});
+//END record each click
+
+// This will be the most picked letter. If all three picks are different then the first answer wins.
+function showResult() {
+  let winner = answers[0];
+  for (const letter of ["a", "b", "c"]) {
+    if (answers.filter(x => x === letter).length >= 2) winner = letter;
+  }
+  document.getElementById("resultText").textContent = results[winner].text;
+  document.getElementById("resultLink").href = results[winner].link;
+  document.getElementById("resultLink").textContent = results[winner].label;
+  showStep(3);
+}
+// End code for the most picked letter
+
+//Starts fresh any time the pop-up opens.
+document.getElementById("surveyModal").addEventListener("show.bs.modal", () => {
+  answers = [];
+  showStep(0);
+});
+</script>
+
+<!-- Riding Tips card starts here-->
+ <div class="row justify-content-center">
+  <div class="col-md-6 text-center">
+  <div class="card">
+    <h5 class="card-title">Riding Tips</h5>
+    <p class="card-text" id="tipText"></p>
+    <button class="btn btn-outline-primary" id="tipButton">Next tip</button>
+  </div>
+  </div>
+</div>
+
+<script>
+
+  const tips = [
+    "Wear all your gear while on every ride, even short rides: helmet, jacket, gloves and riding pants",
+    "Before each ride, make sure your bike is good to go: tire pressure, no check engine lights, brakes working and brake lights",
+    "Look through the turn to go where you want to go. Your bike will follow where you are looking",
+    "Practice hard stops in an empty parking lot and learn how it feels when ABS kicks in."
+  ];
+
+  const tipText = document.getElementById("tipText");
+  let current = Math.floor(Math.random() * tips.length);
+  tipText.textContent = tips[current];
+
+  document.getElementById("tipButton").addEventListener("click", () => {
+    current = (current + 1) % tips.length;
+    tipText.textContent = tips[current];
+  });
+</script>
+<!-- Riding tips end here-->
+
+</body>
+>>>>>>> Stashed changes
 </html>
